@@ -1,0 +1,27 @@
+# Basic CI. The ContractGuard breaking-change check is added in Phase 2.
+image: node:24-alpine
+
+stages: [verify, build]
+
+cache:
+  key:
+    files: [package-lock.json]
+  paths: [.npm/]
+
+before_script:
+  - npm ci --cache .npm --prefer-offline
+
+typecheck:
+  stage: verify
+  script: npm run typecheck
+
+test:
+  stage: verify
+  script: npm test
+
+build:
+  stage: build
+  script: npm run build
+  artifacts:
+    paths: [dist/]
+    expire_in: 1 week
