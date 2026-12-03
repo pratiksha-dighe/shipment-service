@@ -1,5 +1,7 @@
 # shipment-service
 
+[![CI](https://github.com/pratiksha-dighe/shipment-service/actions/workflows/ci.yml/badge.svg)](https://github.com/pratiksha-dighe/shipment-service/actions/workflows/ci.yml)
+
 Owns shipments: create them, look them up, and move them through their status lifecycle.
 Every change produces an event that is written to a **transactional outbox** and delivered to subscribers over HTTP.
 
